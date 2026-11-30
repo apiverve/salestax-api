@@ -49,7 +49,7 @@ final _formatPatterns = {
 /// For more information, visit: https://apiverve.com/marketplace/salestax?utm_source=dart&utm_medium=referral&utm_content=readme
 ///
 /// Parameters:
-/// * [zip] (required) - The zip code for which you want to get the sales tax rate. ZIP+4 (64082-1234) is accepted and priced at its 5-digit ZIP [minLength: 5, maxLength: 10]
+/// * [zip] (required) - The zip code for which you want to get the sales tax rate. ZIP+4 (64082-1234) is accepted and priced at its 5-digit ZIP; a ZIP that lost its leading zero (2108) is read as 02108 [minLength: 3, maxLength: 10]
 class SalestaxClient {
   final String apiKey;
   final String baseUrl;
@@ -57,7 +57,7 @@ class SalestaxClient {
 
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
-    'zip': ValidationRule(type: 'string', required: true, minLength: 5, maxLength: 10),
+    'zip': ValidationRule(type: 'string', required: true, minLength: 3, maxLength: 10),
   };
 
   SalestaxClient(this.apiKey, {
