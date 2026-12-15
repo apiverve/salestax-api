@@ -51,10 +51,13 @@ namespace APIVerve.API.SalesTaxLookup
         public double? City { get; set; }
 
         [JsonProperty("special")]
-        public double? Special { get; set; }
+        public long? Special { get; set; }
 
         [JsonProperty("stateRate")]
         public double? StateRate { get; set; }
+
+        [JsonProperty("zipCode")]
+        public long? ZipCode { get; set; }
 
         [JsonProperty("cityName")]
         public string CityName { get; set; }
@@ -64,6 +67,18 @@ namespace APIVerve.API.SalesTaxLookup
 
         [JsonProperty("sourcing")]
         public string Sourcing { get; set; }
+
+        [JsonProperty("refreshedFromOfficialFiles")]
+        public bool? RefreshedFromOfficialFiles { get; set; }
+
+        [JsonProperty("zipSpansMultipleRates")]
+        public object ZipSpansMultipleRates { get; set; }
+
+        [JsonProperty("alternateRates")]
+        public object AlternateRates { get; set; }
+
+        [JsonProperty("upcomingChange")]
+        public object UpcomingChange { get; set; }
     }
 
     public partial class Premium
