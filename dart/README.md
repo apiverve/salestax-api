@@ -1,6 +1,6 @@
 # Sales Tax Lookup API - Dart/Flutter Client
 
-Sales Tax Lookup is a US sales tax rate API: send a ZIP or ZIP+4 code or a two-letter state code and get the current combined sales tax rate, city and state back as JSON. Paid plans add the state, county, city and special district rates that make it up, and whether the state taxes at origin or destination.
+Sales Tax Lookup is a US sales tax rate API: send a ZIP or ZIP+4 code or a two-letter state code and get the current combined sales tax rate, city and state back as JSON. Paid plans add the state, county, city and special district rates that make it up, whether the state taxes at origin or destination, the other rates paid inside a ZIP that crosses tax lines, and the next announced rate change.
 
 [![pub package](https://img.shields.io/pub/v/apiverve_salestax.svg)](https://pub.dev/packages/apiverve_salestax)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_salestax: ^1.2.7
+  apiverve_salestax: ^1.2.8
 ```
 
 Then run:
@@ -52,17 +52,22 @@ void main() async {
   "status": "ok",
   "error": null,
   "data": {
-    "state": "CA",
-    "zip": 90210,
-    "region": "WEST HOLLYWOOD TOURISM IMPROVEMENT DISTRICT",
-    "rate": 0.1025,
-    "county": 0.0025,
-    "city": 0.0075,
-    "special": 0.0325,
-    "stateRate": 0.06,
-    "cityName": "Beverly Hills",
-    "stateName": "California",
-    "sourcing": "mixed"
+    "state": "MO",
+    "zip": 64082,
+    "region": "LEES SUMMIT",
+    "rate": 0.08475,
+    "county": 0.015,
+    "city": 0.0275,
+    "special": 0,
+    "stateRate": 0.04225,
+    "zipCode": "64082",
+    "cityName": "Lees Summit",
+    "stateName": "Missouri",
+    "sourcing": "origin",
+    "refreshedFromOfficialFiles": true,
+    "zipSpansMultipleRates": null,
+    "alternateRates": null,
+    "upcomingChange": null
   }
 }
 ```

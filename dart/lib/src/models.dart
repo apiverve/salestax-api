@@ -64,9 +64,14 @@ class SalestaxData {
   num? city;
   num? special;
   num? stateRate;
+  String? zipCode;
   String? cityName;
   String? stateName;
   String? sourcing;
+  bool? refreshedFromOfficialFiles;
+  dynamic zipSpansMultipleRates;
+  dynamic alternateRates;
+  dynamic upcomingChange;
 
   SalestaxData({
     this.state,
@@ -77,9 +82,14 @@ class SalestaxData {
     this.city,
     this.special,
     this.stateRate,
+    this.zipCode,
     this.cityName,
     this.stateName,
     this.sourcing,
+    this.refreshedFromOfficialFiles,
+    this.zipSpansMultipleRates,
+    this.alternateRates,
+    this.upcomingChange,
   });
 
   factory SalestaxData.fromJson(Map<String, dynamic> json) => SalestaxData(
@@ -91,9 +101,14 @@ class SalestaxData {
       city: json['city'],
       special: json['special'],
       stateRate: json['stateRate'],
+      zipCode: json['zipCode'],
       cityName: json['cityName'],
       stateName: json['stateName'],
       sourcing: json['sourcing'],
+      refreshedFromOfficialFiles: json['refreshedFromOfficialFiles'],
+      zipSpansMultipleRates: json['zipSpansMultipleRates'],
+      alternateRates: json['alternateRates'],
+      upcomingChange: json['upcomingChange'],
     );
 }
 
