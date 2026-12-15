@@ -25,17 +25,22 @@ declare module '@apiverve/salestax' {
 
 
   interface SalesTaxLookupData {
-      state:     null | string;
-      zip:       number | null;
-      region:    null | string;
-      rate:      number | null;
-      county:    number | null;
-      city:      number | null;
-      special:   number | null;
-      stateRate: number | null;
-      cityName:  null | string;
-      stateName: null | string;
-      sourcing:  null | string;
+      state:                      null | string;
+      zip:                        number | null;
+      region:                     null | string;
+      rate:                       number | null;
+      county:                     number | null;
+      city:                       number | null;
+      special:                    number | null;
+      stateRate:                  number | null;
+      zipCode:                    null | string;
+      cityName:                   null | string;
+      stateName:                  null | string;
+      sourcing:                   null | string;
+      refreshedFromOfficialFiles: boolean | null;
+      zipSpansMultipleRates:      null;
+      alternateRates:             null;
+      upcomingChange:             null;
   }
 
   export default class salestaxWrapper {
