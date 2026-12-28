@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_salestax: ^1.2.8
+  apiverve_salestax: ^1.2.9
 ```
 
 Then run:
@@ -65,6 +65,7 @@ void main() async {
     "stateName": "Missouri",
     "sourcing": "origin",
     "refreshedFromOfficialFiles": true,
+    "isZipEstimate": true,
     "zipSpansMultipleRates": null,
     "alternateRates": null,
     "upcomingChange": null

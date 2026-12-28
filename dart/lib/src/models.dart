@@ -69,6 +69,7 @@ class SalestaxData {
   String? stateName;
   String? sourcing;
   bool? refreshedFromOfficialFiles;
+  bool? isZipEstimate;
   dynamic zipSpansMultipleRates;
   dynamic alternateRates;
   dynamic upcomingChange;
@@ -87,6 +88,7 @@ class SalestaxData {
     this.stateName,
     this.sourcing,
     this.refreshedFromOfficialFiles,
+    this.isZipEstimate,
     this.zipSpansMultipleRates,
     this.alternateRates,
     this.upcomingChange,
@@ -106,6 +108,7 @@ class SalestaxData {
       stateName: json['stateName'],
       sourcing: json['sourcing'],
       refreshedFromOfficialFiles: json['refreshedFromOfficialFiles'],
+      isZipEstimate: json['isZipEstimate'],
       zipSpansMultipleRates: json['zipSpansMultipleRates'],
       alternateRates: json['alternateRates'],
       upcomingChange: json['upcomingChange'],
