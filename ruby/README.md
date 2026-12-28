@@ -86,6 +86,7 @@ client = APIVerve::Salestax::Client.new(
     "stateName": "Missouri",
     "sourcing": "origin",
     "refreshedFromOfficialFiles": true,
+    "isZipEstimate": true,
     "zipSpansMultipleRates": null,
     "alternateRates": null,
     "upcomingChange": null
