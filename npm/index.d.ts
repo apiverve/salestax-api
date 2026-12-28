@@ -38,6 +38,7 @@ declare module '@apiverve/salestax' {
       stateName:                  null | string;
       sourcing:                   null | string;
       refreshedFromOfficialFiles: boolean | null;
+      isZipEstimate:              boolean | null;
       zipSpansMultipleRates:      null;
       alternateRates:             null;
       upcomingChange:             null;
