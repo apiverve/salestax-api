@@ -53,7 +53,7 @@ paths:
                   data:
                     type: object
                     description: data
-              example:
+              example: &ref_0
                 status: ok
                 error: null
                 data:
@@ -70,6 +70,7 @@ paths:
                   stateName: Missouri
                   sourcing: origin
                   refreshedFromOfficialFiles: true
+                  isZipEstimate: true
                   zipSpansMultipleRates: null
                   alternateRates: null
                   upcomingChange: null
@@ -79,6 +80,81 @@ paths:
           description: Requested resource was not found
         '500':
           description: A server error has occurred, try again later
+    post:
+      summary: Sales Tax Lookup
+      description: >-
+        Send JSON with a numbered street, city, state and ZIP. Stored ranges
+        cover AR, GA, IA, KS, NC, NE, OH, OK, SD, TN, VT, WA and WI. With
+        useCensus enabled, CT, DE, IN, KY, MA, MD, ME, MI, MT, NH, OR and RI
+        support address checks against Census ranges. Coverage varies. A street
+        range match does not verify deliverability or unit-specific rates. No
+        ZIP fallback. Unmatched addresses return 422 and unavailable data
+        returns 503. For Washington, opt in to the state service with
+        useWashingtonDOR.
+      operationId: salestax
+      parameters: []
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example: *ref_0
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                street:
+                  type: string
+                  description: House number and street without a unit or PO box
+                city:
+                  type: string
+                  description: Postal city
+                state:
+                  type: string
+                  description: Two-letter state code
+                zip:
+                  type: string
+                  description: Five-digit ZIP code
+                useCensus:
+                  type: boolean
+                  description: >-
+                    Set true to send street, city, state and ZIP to the US
+                    Census Geocoder for a range match in CT, DE, IN, KY, MA, MD,
+                    ME, MI, MT, NH, OR or RI. Uses the statewide general sales
+                    tax rate. Special products and exceptions are excluded.
+                useWashingtonDOR:
+                  type: boolean
+                  description: >-
+                    Set true to send the Washington street, city and ZIP to the
+                    state revenue department. Default false uses stored public
+                    street ranges. The state reports only a combined local rate,
+                    so itemization is unavailable.
+              required:
+                - street
+                - city
+                - state
+                - zip
 components:
   securitySchemes:
     api_key:
@@ -87,3 +163,9 @@ components:
       in: header
 security:
   - api_key: []
+sampleRequest:
+  street: 38624 SE River Street
+  city: Snoqualmie
+  state: WA
+  zip: '98065'
+  useWashingtonDOR: true

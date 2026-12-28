@@ -224,6 +224,7 @@ A real response from the Sales Tax Lookup API:
     "stateName": "Missouri",
     "sourcing": "origin",
     "refreshedFromOfficialFiles": true,
+    "isZipEstimate": true,
     "zipSpansMultipleRates": null,
     "alternateRates": null,
     "upcomingChange": null
