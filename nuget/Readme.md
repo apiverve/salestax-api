@@ -379,6 +379,7 @@ using (var apiClient = new SalesTaxLookupAPIClient("[YOUR_API_KEY]"))
     "stateName": "Missouri",
     "sourcing": "origin",
     "refreshedFromOfficialFiles": true,
+    "isZipEstimate": true,
     "zipSpansMultipleRates": null,
     "alternateRates": null,
     "upcomingChange": null
