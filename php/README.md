@@ -82,6 +82,7 @@ $client = new Client(
     "stateName": "Missouri",
     "sourcing": "origin",
     "refreshedFromOfficialFiles": true,
+    "isZipEstimate": true,
     "zipSpansMultipleRates": null,
     "alternateRates": null,
     "upcomingChange": null
